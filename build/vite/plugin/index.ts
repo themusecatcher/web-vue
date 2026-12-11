@@ -85,13 +85,14 @@ export function createVitePlugins(viteEnv: ViteEnv, isBuild: boolean) {
   // vite-plugin-html（必需链路：注入 app.config.js 运行时配置与 index.html 压缩，故不设开关）
   vitePlugins.push(configHtmlPlugin(viteEnv, isBuild))
 
-  // vite-imagetools（仅构建期生效：src/assets/images 下的 png/jpg 自动转 WebP/AVIF）
-  if (VITE_USE_IMAGETOOLS) {
+  // vite-imagetools（src/assets/images 下的 png/jpg 转 WebP/AVIF）
+  // 用 isBuild 硬约束：开关误写进 .env 基文件时，开发模式也不会被转码拖慢
+  if (isBuild && VITE_USE_IMAGETOOLS) {
     vitePlugins.push(configImagePlugin(VITE_IMAGE_FORMAT, VITE_IMAGE_QUALITY))
   }
 
   // vite-plugin-inspect（仅 dev 模式启用，防止误配置将调试插件带入生产构建）
-  if (VITE_ENABLE_INSPECT && !isBuild) {
+  if (!isBuild && VITE_ENABLE_INSPECT) {
     vitePlugins.push(configInspectPlugin())
   }
 

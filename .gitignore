@@ -10,7 +10,6 @@ lerna-debug.log*
 dist
 node_modules
 .DS_Store
-dist
 dist-ssr
 coverage
 *.local
@@ -36,6 +35,9 @@ coverage
 # （.prettierignore 中仍保留对其的忽略：生成物不参与格式化）
 
 *.tsbuildinfo
+
+# Browser MCP debug artifacts
+.playwright-mcp/
 
 # 构建分析产物（rollup-plugin-visualizer 输出，由 pnpm analyze 生成）
 stats.html

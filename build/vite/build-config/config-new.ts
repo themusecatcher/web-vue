@@ -87,7 +87,7 @@ export function createNewBuildConfig(isBuild: boolean): BuildOptions {
             { test: /[\\/]node_modules[\\/](?:vue|vue-router|pinia|@vueuse)[\\/]/, name: 'vue-vendor' },
             // 基础组件库（当前源码未直接使用 ant-design-vue，此规则留作模板预留：引入后自动成包）
             { test: /[\\/]node_modules[\\/]ant-design-vue[\\/]/, name: 'antd-vendor' },
-            // 通用工具库
+            // 通用工具库（预留：apis/http/utils 当前未被入口引用，该 chunk 暂不产出；接入接口层后才会生效）
             { test: /[\\/]node_modules[\\/](?:axios|lodash-es|qs|date-fns)[\\/]/, name: 'utils-vendor' }
           ]
         }
