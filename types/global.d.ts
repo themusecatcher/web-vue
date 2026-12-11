@@ -60,21 +60,29 @@ declare global {
   }
 
   declare interface ViteEnv {
-    VITE_PORT: number
-    VITE_USE_MOCK: boolean
-    VITE_USE_PWA: boolean
-    VITE_PUBLIC_PATH: string
-    VITE_PROXY: [string, string][]
+    // 应用信息
     VITE_GLOB_APP_TITLE: string
     VITE_GLOB_APP_SHORT_NAME: string
+
+    // 服务与路径
+    VITE_PORT: number
+    VITE_PUBLIC_PATH: string
+    VITE_PROXY: [string, string][]
+
+    // 插件开关
     VITE_USE_CDN: boolean
-    // 注：运行时支持逗号组合（如 'gzip,brotli' 同时输出两种压缩产物），此处类型仅约束常规单值写法
     VITE_BUILD_COMPRESS: 'gzip' | 'brotli' | 'none'
     VITE_BUILD_COMPRESS_DELETE_ORIGIN_FILE: boolean
-    VITE_ENABLE_ANALYZE: boolean
+    VITE_USE_IMAGETOOLS: boolean
+    VITE_IMAGE_FORMAT: 'webp' | 'avif'
+    VITE_IMAGE_QUALITY: number
     VITE_ENABLE_INSPECT: boolean
+    VITE_USE_MOCK: boolean
+    VITE_ENABLE_ANALYZE: boolean
+
+    // 预留：当前模板未实现对应能力
+    VITE_USE_PWA: boolean
     VITE_LEGACY: boolean
-    VITE_USE_IMAGEMIN: boolean
     VITE_GENERATE_UI: string
   }
 

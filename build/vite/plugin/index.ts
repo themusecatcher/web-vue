@@ -7,20 +7,24 @@ import Components from 'unplugin-vue-components/vite'
 import { AntDesignVueResolver } from 'unplugin-vue-components/resolvers'
 import { VueAmazingUIResolver } from 'vue-amazing-ui'
 
-import { configCompressPlugin } from './compress.ts'
 import { configCDNImportPlugin } from './cdn.ts'
+import { configCompressPlugin } from './compress.ts'
 import { configHtmlPlugin } from './html.ts'
+import { configImagePlugin } from './image.ts'
 import { configInspectPlugin } from './inspect.ts'
 import { configMockPlugin } from './mock.ts'
 import { configVisualizerPlugin } from './visualizer.ts'
 
 export function createVitePlugins(viteEnv: ViteEnv, isBuild: boolean) {
   const {
-    VITE_USE_MOCK,
+    VITE_USE_CDN,
     VITE_BUILD_COMPRESS,
     VITE_BUILD_COMPRESS_DELETE_ORIGIN_FILE,
-    VITE_USE_CDN,
+    VITE_USE_IMAGETOOLS,
+    VITE_IMAGE_FORMAT,
+    VITE_IMAGE_QUALITY,
     VITE_ENABLE_INSPECT,
+    VITE_USE_MOCK,
     VITE_ENABLE_ANALYZE
   } = viteEnv
 
@@ -68,18 +72,23 @@ export function createVitePlugins(viteEnv: ViteEnv, isBuild: boolean) {
     })
   ]
 
-  // vite-plugin-compression
-  if (isBuild) {
-    vitePlugins.push(configCompressPlugin(VITE_BUILD_COMPRESS, VITE_BUILD_COMPRESS_DELETE_ORIGIN_FILE))
-  }
-
   // vite-plugin-cdn-import
   if (VITE_USE_CDN) {
     vitePlugins.push(configCDNImportPlugin())
   }
 
-  // vite-plugin-html
+  // vite-plugin-compression
+  if (isBuild) {
+    vitePlugins.push(configCompressPlugin(VITE_BUILD_COMPRESS, VITE_BUILD_COMPRESS_DELETE_ORIGIN_FILE))
+  }
+
+  // vite-plugin-html（必需链路：注入 app.config.js 运行时配置与 index.html 压缩，故不设开关）
   vitePlugins.push(configHtmlPlugin(viteEnv, isBuild))
+
+  // vite-imagetools（仅构建期生效：src/assets/images 下的 png/jpg 自动转 WebP/AVIF）
+  if (VITE_USE_IMAGETOOLS) {
+    vitePlugins.push(configImagePlugin(VITE_IMAGE_FORMAT, VITE_IMAGE_QUALITY))
+  }
 
   // vite-plugin-inspect（仅 dev 模式启用，防止误配置将调试插件带入生产构建）
   if (VITE_ENABLE_INSPECT && !isBuild) {
