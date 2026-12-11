@@ -1,6 +1,6 @@
 # web-vue
 
-_基于 `vue@^3.5.24`+ `typescript@^5.9.3` + `vite@^8.2.1` + `sass/less` 开发的模板项目_
+_基于 `vue@^3.5.47` + `typescript@^6.0.3` + `vite@^8.4.2` + `sass/less` 开发的模板项目_
 
 ## References
 
@@ -15,6 +15,11 @@ _基于 `vue@^3.5.24`+ `typescript@^5.9.3` + `vite@^8.2.1` + `sass/less` 开发�
 - 支持构建期把 `src/assets/images` 下的图片自动转成 `WebP`（`.env.production` 中一键开关）
 - 内置 `API` 与组件自动按需导入（`unplugin-auto-import` / `unplugin-vue-components`）
 - 开箱即用，不墨迹
+
+## Requirements
+
+- Node `^22.12.0 || >=24.0.0`
+- pnpm `>=11`
 
 ## Project Setup
 
