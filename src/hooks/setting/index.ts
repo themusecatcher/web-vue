@@ -2,7 +2,7 @@ import type { GlobConfig } from '#/config'
 
 import { getAppEnvConfig } from 'utils/env'
 
-export const useGlobSetting = (): Readonly<GlobConfig> => {
+export const getGlobSetting = (): Readonly<GlobConfig> => {
   // VITE_GLOB_APP_SHORT_NAME 的合法性校验统一由 getAppEnvConfig 负责（src/utils/env.ts），此处不再重复校验：
   // 同一变量、同一正则，重复只会把同一次配置错误告警成两条
   const {

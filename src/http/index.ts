@@ -7,10 +7,10 @@ import { checkStatus } from './checkStatus'
 import { joinTimestamp, formatRequestDate } from './helper'
 import { isString } from 'utils/is'
 import { isUrl, setObjToUrlParams } from 'utils/index'
-import { useGlobSetting } from 'hooks/setting'
+import { getGlobSetting } from 'hooks/setting'
 import { RequestEnum, ContentTypeEnum } from 'enums/httpEnum'
 // import { encryptData } from 'utils/signature/encrypt'
-const globSetting = useGlobSetting()
+const globSetting = getGlobSetting()
 const urlPrefix = globSetting.urlPrefix || ''
 /**
  * @description: 数据处理，方便区分多种处理方式
@@ -34,6 +34,13 @@ const transform: AxiosTransform = {
     if (!isUrlStr && apiUrl && isString(apiUrl)) {
       config.url = `${apiUrl}${config.url}`
     }
+
+    // FormData 请求体不参与 data/params 合并：FormData 没有可枚举自有属性，
+    // 继续走下方逻辑会被 params 覆盖；URL 前缀已在上方处理完毕。
+    if (typeof FormData !== 'undefined' && config.data instanceof FormData) {
+      return config
+    }
+
     const params = config.params || {}
     const data = config.data || false
     if (config.method?.toUpperCase() === RequestEnum.GET) {
@@ -69,12 +76,12 @@ const transform: AxiosTransform = {
   /**
    * @description: 请求拦截器处理
    */
-  requestInterceptors: (config, options) => {
+  requestInterceptors: (config, _options) => {
     // 请求之前处理 config
     // TODO: 接入登录态后在此读取 token 并注入，参考：
     // if (token && (config as Recordable)?.requestOptions?.withToken !== false) {
-    //   ;(config.headers as Recordable).Authorization = options.authenticationScheme
-    //     ? `${options.authenticationScheme} ${token}`
+    //   ;(config.headers as Recordable).Authorization = _options.authenticationScheme
+    //     ? `${_options.authenticationScheme} ${token}`
     //     : token
     //   ;(config.headers as Recordable)['X-Access-Token'] = token
     // }
