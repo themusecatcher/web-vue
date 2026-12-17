@@ -11,17 +11,17 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
-    Button: typeof import('vue-amazing-ui')['Button']
-    ConfigProvider: typeof import('vue-amazing-ui')['ConfigProvider']
-    DialogProvider: typeof import('vue-amazing-ui')['DialogProvider']
-    Flex: typeof import('vue-amazing-ui')['Flex']
-    GradientText: typeof import('vue-amazing-ui')['GradientText']
-    LoadingBarProvider: typeof import('vue-amazing-ui')['LoadingBarProvider']
-    MessageProvider: typeof import('vue-amazing-ui')['MessageProvider']
-    ModalProvider: typeof import('vue-amazing-ui')['ModalProvider']
-    NotificationProvider: typeof import('vue-amazing-ui')['NotificationProvider']
-    Result: typeof import('vue-amazing-ui')['Result']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    VaButton: typeof import('vue-amazing-ui')['Button']
+    VaConfigProvider: typeof import('vue-amazing-ui')['ConfigProvider']
+    VaDialogProvider: typeof import('vue-amazing-ui')['DialogProvider']
+    VaFlex: typeof import('vue-amazing-ui')['Flex']
+    VaGradientText: typeof import('vue-amazing-ui')['GradientText']
+    VaLoadingBarProvider: typeof import('vue-amazing-ui')['LoadingBarProvider']
+    VaMessageProvider: typeof import('vue-amazing-ui')['MessageProvider']
+    VaModalProvider: typeof import('vue-amazing-ui')['ModalProvider']
+    VaNotificationProvider: typeof import('vue-amazing-ui')['NotificationProvider']
+    VaResult: typeof import('vue-amazing-ui')['Result']
   }
 }
