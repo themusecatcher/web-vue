@@ -1,11 +1,11 @@
 /**
- * 【构建配置统一出口】通过参数在 old / new 两套构建配置间切换（可立即使用）
+ * 【构建配置统一出口】通过参数在 old / new 两套构建配置间切换（切旧引擎需同步降级依赖并调整插件注册，见 build/vite/plugin/index.ts 头部）
  *
  * 环境依赖要求：
  * - 新版本（config-new.ts）：Vite ≥ 8.x，底层打包器 Rolldown，压缩器默认 OXC
- * - 旧版本（config-old.ts）：Vite ≤ 7.x，底层打包器 Rollup，压缩器默认 esbuild
+ * - 旧版本（config-old.ts）：Vite ≤ 7.x，底层打包器 Rollup，压缩器使用 terser（Vite 7 默认 esbuild，备选说明见 config-old.ts）
  * - Terser：两套配置中使用 'terser' 压缩时均需安装 `pnpm i terser -D`
- * - Node ≥ 20.19.0（见 package.json engines）
+ * - Node ^22.12.0 || >=24.0.0（见 package.json engines）
  *
  * 使用示例（vite.config.ts）：
  *   import { createBuildConfig } from './build/vite/build-config/index.ts'

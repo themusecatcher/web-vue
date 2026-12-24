@@ -1,5 +1,5 @@
 /**
- * 【新版本配置】Vite ≥ 8.x / Rolldown + OXC 时代构建配置（可立即使用）
+ * 【新版本配置】Vite ≥ 8.x / Rolldown + OXC 时代构建配置
  *
  * 环境依赖要求：
  * - Vite ≥ 8.x：底层打包器 Rolldown，压缩器默认 OXC（本配置通过 output.minify.compress 控制）
@@ -8,6 +8,9 @@
  *
  * 使用方式（统一出口为 build-config/index.ts）：
  *   createBuildConfig(isBuild, 'new') // 'new' 为默认值，可省略
+ *
+ * 回退 Vite ≤7 时不能只保留本配置：需改用 config-old.ts，并按 build/vite/plugin/index.ts
+ * 头部清单降级 vite / vite-imagetools / vite-plugin-inspect。
  *
  * 新旧配置项对应关系见 config-old.ts 头部映射表。
  */

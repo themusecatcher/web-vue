@@ -1,3 +1,19 @@
+/**
+ * Vite 插件集合
+ *
+ * 【Vite 8 / Vite 7 切换说明】
+ * 当前默认 Vite 8（Rolldown），只使用 Vite 8 时无需额外处理；切回 Vite ≤7 时需同时完成以下三步：
+ * 1. 降级依赖：`pnpm add -D vite@^7.3.8 vite-imagetools@10.0.1 vite-plugin-inspect@^11.4.1`
+ *    - vite-imagetools 11.x/12.x 的 peer 仅支持 vite >=8（.env.production / .env.analyze 默认开启 VITE_USE_IMAGETOOLS）
+ *    - vite-plugin-inspect 12.x 的 peer 仅支持 vite ^8.0.0-0（.env.development 默认开启 VITE_ENABLE_INSPECT）
+ * 2. 切换构建配置：vite.config.ts 中 createBuildConfig(isBuild, 'new') 的 'new' 改为 'old'
+ *    （config-new.ts 的 rolldownOptions / codeSplitting / minify:'oxc' 为 Vite 8 专属）
+ * 3. 其余插件均同时兼容 Vite 7/8，无需改动：@vitejs/plugin-vue、vite-plugin-vue-devtools、
+ *    vite-svg-loader、unplugin-auto-import、unplugin-vue-components、vite-plugin-compression2、
+ *    vite-plugin-mock、rollup-plugin-visualizer、vitest；两个老插件的风险说明见各自文件头：
+ *    - vite-plugin-html（./html.ts）
+ *    - vite-plugin-cdn-import（./cdn.ts）
+ */
 import type { Plugin, PluginOption } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import svgLoader from 'vite-svg-loader'

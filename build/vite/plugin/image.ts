@@ -9,8 +9,9 @@
  *
  * 命中目录的位图统一走 defaultDirectives，业务侧无需手写 ?format=webp。
  *
- * 版本约束：vite-imagetools v11/v12 的 peer 要求 vite>=8；切到面向 Vite ≤7 的旧构建配置
- * （build/vite/build-config 的 'old'）时，需降级到 v10.x（peer 为 vite>=7）。
+ * 版本约束：vite-imagetools v11/v12 的 peer 要求 vite>=8；切回 Vite ≤7 时必须降级到
+ * v10.x（10.0.1 的 peer 为 vite>=7.0.0，执行 `pnpm add -D vite-imagetools@10.0.1`），
+ * 否则不满足 peer 约束、存在构建兼容风险（.env.production / .env.analyze 默认开启 VITE_USE_IMAGETOOLS）。
  *
  * 注意：该目录只放图片。glob 已不带 ?url，非资源模块（.ts/.json 等）会被当普通模块导入，
  * 与 getImageUrl 的 string 返回值契约不符。

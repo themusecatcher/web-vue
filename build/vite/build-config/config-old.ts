@@ -1,11 +1,16 @@
 /**
- * 【旧版本配置】Vite ≤ 7.x / Rollup + esbuild 时代构建配置（可立即使用）
+ * 【旧版本配置】Vite ≤ 7.x / Rollup + terser / esbuild 构建配置
  *
  * 环境依赖要求：
- * - Vite ≤ 7.x：底层打包器为 Rollup，压缩器默认 esbuild
+ * - Vite ≤ 7.x：底层打包器为 Rollup；压缩器支持 'terser' 与 'esbuild' 两种，
+ *   本配置启用 'terser'（配合 terserOptions 移除 console/debugger 与注释），'esbuild' 作为备选保留在下方注释中
+ *   （Vite 7 默认压缩器为 'esbuild'，比 terser 快 20-40 倍）
  *   （Vite 8 起已切换为 Rolldown：rollupOptions 仅作为 rolldownOptions 的弃用别名保留，仍可正常构建；
  *    若两者同时显式指定，以 rolldownOptions 为准）
- * - Terser：minify 使用 'terser' 时需安装 `pnpm i terser -D`
+ * - Terser：本配置使用 'terser'，需安装 `pnpm i terser -D`
+ * - Esbuild：备选压缩器，随 Vite 内置，无需额外安装
+ * - 仅切换本配置不够：Vite ≤7 需同步降级 vite（^7.3.8），并将仅支持 Vite 8 的插件降级：
+ *   vite-imagetools@10.0.1、vite-plugin-inspect@^11.4.1，完整清单见 build/vite/plugin/index.ts 头部
  * - Node ^22.12.0 || >=24.0.0（见 package.json engines）
  *
  * 使用方式（统一出口为 build-config/index.ts）：
@@ -17,10 +22,12 @@
  * | build.rollupOptions                         | build.rolldownOptions（旧名仅作别名保留，官方要求改用新名）|
  * | output.manualChunks（对象/函数形式）         | output.codeSplitting.groups（对象形式需改写为 groups）     |
  * | output.onlyExplicitManualChunks（仅函数形式）| groups[].includeDependenciesRecursively（语义近似）        |
- * | minify 默认 'esbuild'（快 terser 20-40 倍）  | minify 默认 'oxc'（快 terser 30-90 倍，'esbuild' 已弃用）  |
+ * | minify：本配置用 'terser'，备选 'esbuild'   | minify 默认 'oxc'（快 terser 30-90 倍，'esbuild' 已弃用）  |
  * | terserOptions.compress.drop_console         | output.minify.compress.dropConsole（camelCase）            |
  * | terserOptions.compress.drop_debugger        | output.minify.compress.dropDebugger（camelCase）           |
  * | terserOptions.format.comments               | output.comments（Vite 按 build.minify 自动推导，无需手写）  |
+ * | 顶层 esbuild.drop（备选）                   | output.minify.compress.dropConsole / dropDebugger          |
+ * | 顶层 esbuild.legalComments（备选）          | output.minify.codegen.legalComments（'none'/'inline'/'eof'/'external'）|
  * | output.entryFileNames / chunkFileNames / assetFileNames | 同名配置，迁至 rolldownOptions.output 下           |
  *
  * 补充：新版注释策略无需迁移 format.comments —— build.minify 为 'oxc' 时 Vite 已把
@@ -35,11 +42,12 @@ export function createOldBuildConfig(isBuild: boolean): BuildOptions {
     /*
       minify:
       设置为 false 可以禁用最小化混淆，或是用来指定使用哪种混淆器。
-      默认为 'esbuild'，它比 terser 快 20-40 倍，压缩率只差 1%-2%。
+      Vite 7 默认 'esbuild'（比 terser 快 20-40 倍，压缩率只差 1%-2%）；本配置启用 'terser'
+      以配合下方 terserOptions，'esbuild' 作为备选保留在 terserOptions 之后的注释中。
       注意，在 lib 模式下使用 'es' 时，build.minify 选项不会缩减空格，因为会移除掉 pure 标注，导致破坏 tree-shaking。
       当设置为 'terser' 时必须先安装 Terser。（pnpm i terser -D）
     */
-    // 类型：boolean | 'terser' | 'esbuild'，客户端构建默认为 'esbuild'，SSR 构建默认为 false；设为 'terser' 后 terserOptions 才生效
+    // 类型：boolean | 'terser' | 'esbuild'；Vite 客户端默认 'esbuild'、SSR 默认 false，本配置显式使用 'terser'（此时下方 terserOptions 才生效）
     minify: 'terser',
     terserOptions: {
       // compress 负责移除 console / debugger 调用（注释移除由下方 format.comments 控制）
@@ -57,6 +65,16 @@ export function createOldBuildConfig(isBuild: boolean): BuildOptions {
         comments: !isBuild // 开发环境保留注释，生产环境删除注释（terser 语义：true=保留注释，与 drop_console 相反，故取反）
       }
     },
+    /*
+      备选压缩器 esbuild（与 terser 二选一）：
+      Vite 7 默认压缩器，比 terser 快 20-40 倍；切换时注释掉上方 minify: 'terser' 与整个 terserOptions 块，并取消下方注释块。
+      注意 esbuild 的 console/debugger 与注释移除不在 build 内配置，需在 vite.config.ts 顶层 esbuild（与 build 平级、仅 old 引擎注入）补充：
+      // esbuild: {
+      //   drop: isBuild ? ['console', 'debugger'] : [], // 移除 console.* 调用与 debugger 语句（esbuild 官方 drop 选项）
+      //   legalComments: isBuild ? 'none' : 'inline' // 普通注释 esbuild 自动清除；'none' 保证 @license 等 legal 注释也移除
+      // },
+      // minify: 'esbuild',
+    */
     // 把依赖按组分块（Vite 7 使用 Rollup，通过 rollupOptions.output.manualChunks 配置）
     rollupOptions: {
       output: {

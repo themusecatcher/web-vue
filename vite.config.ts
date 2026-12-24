@@ -4,9 +4,10 @@ import type { ConfigEnv, UserConfig } from 'vite'
 import { createProxy } from './build/vite/proxy.ts'
 import { wrapperEnv } from './build/utils.ts'
 import { createVitePlugins } from './build/vite/plugin/index.ts'
-// 构建配置统一出口（old/new 两套均可立即使用，详见 build/vite/build-config/index.ts 头部说明）：
+// 构建配置统一出口（old/new 两套均可切换，切旧引擎需配合依赖降级与插件注册调整，详见 build/vite/build-config/index.ts 头部说明）：
 import { createBuildConfig } from './build/vite/build-config/index.ts'
-// 切换旧版本配置（Vite ≤ 7.x）：将下方 build 行的 'new' 改为 'old'
+// 切换旧版本配置（Vite ≤ 7.x）：将下方 createBuildConfig 的 'new' 改为 'old'，并降级版本绑定依赖：
+// vite@^7.3.8、vite-imagetools@10.0.1、vite-plugin-inspect@^11.4.1（完整清单见 build/vite/plugin/index.ts 头部）
 import pkg from './package.json' with { type: 'json' }
 import { format } from 'date-fns'
 const { dependencies, devDependencies, name, version } = pkg

@@ -12,7 +12,7 @@ _基于 `vue@^3.5.47` + `typescript@^6.0.3` + `vite@^8.4.2` + `sass/less` 开发
 
 - 支持配置是否允许指定 `modules` 在生产环境中使用 `CDN` 引入
 - 支持设置打包构建时是否启用 `gzip` 压缩或 `brotli` 压缩
-- 支持构建期把 `src/assets/images` 下的图片自动转成 `WebP`（`.env.production` 中一键开关）
+- 支持构建期把 `src/assets/images` 下的图片自动转成 `WebP`（`.env.production` 中一键开关；切旧构建配置需降级 `vite`、`vite-imagetools`、`vite-plugin-inspect`，完整清单见 `build/vite/plugin/index.ts` 头部）
 - 内置 `API` 与组件自动按需导入（`unplugin-auto-import` / `unplugin-vue-components`）
 - 开箱即用，不墨迹
 

@@ -4,6 +4,10 @@
  *
  * 注：Vite 8 使用 Rolldown，原 vite-plugin-compression（2022 年停更）产出的 .gz 文件路径错误
  * （拼接为绝对路径 dist//Users/...），故迁移至 vite-plugin-compression2
+ *
+ * 兼容性：vite-plugin-compression2 同时兼容 Vite 7（Rollup）与 Vite 8（Rolldown），
+ * 源码按 `rolldownOptions` / `rollupOptions` 两种输出配置取值，切回 Vite 7 无需降级
+ * （未实际降级验证，切回时建议构建验证一次）。
  */
 import type { Plugin } from 'vite'
 import { compression } from 'vite-plugin-compression2'
